@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "konsta/react/theme.css";
+
+/* ============================================================
+   SIADIKK Ajar — Tema Desain Lintas Platform
+   - Kanvas utama   : #F3F5F8
+   - Kartu          : #FFFFFF, garis #E2E8F0
+   - Primary        : #0F766E (Hijau Toska Tua)
+   - Aksen CTA      : #D97706 (Amber)
+   - UI             : Plus Jakarta Sans  |  Dokumen: Newsreader / Times
+   ============================================================ */
+
+@theme {
+  /* Warna brand Konsta UI — seluruh palet Material diturunkan dari sini */
+  --color-brand-primary: #0f766e;
+
+  /* Token warna kustom SIADIKK (utilitas: bg-kanvas, text-primary, dll) */
+  --color-kanvas: #f3f5f8;
+  --color-garis: #e2e8f0;
+  --color-utama: #0f766e;
+  --color-utama-tua: #115e59;
+  --color-utama-muda: #ccfbf1;
+  --color-aksi: #d97706;
+  --color-aksi-tua: #b45309;
+
+  /* Font pratinjau dokumen resmi sekolah (serif) */
+  --font-dokumen: var(--font-newsreader), "Times New Roman", Times, Georgia, serif;
+
+  /* Font antarmuka Konsta material mengikuti Plus Jakarta Sans */
+  --font-material: var(--font-jakarta), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --k-hairline-color: #e2e8f0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-jakarta), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f3f5f8;
+  color: #0f172a;
+  overscroll-behavior-y: none;
+}
+
+/* ===== Anti-Auto-Zoom iOS: sel kontrol form wajib >= 16px ===== */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* ===== Pratinjau dokumen memakai font serif resmi ===== */
+.font-dokumen,
+.kertas-dokumen {
+  font-family: var(--font-dokumen);
+}
+
+/* ===== Scroll mandiri panel dengan scrollbar tipis ===== */
+.scroll-mandiri {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+.scroll-mandiri::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-mandiri::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+/* ===== Inline edit langsung pada dokumen ===== */
+[contenteditable="true"]:focus {
+  outline: 2px solid #14b8a6;
+  outline-offset: 2px;
+  border-radius: 4px;
+  background: #f0fdfa;
+}
+[contenteditable="true"]:hover {
+  background: #fffbeb;
+}
+[contenteditable="true"]:empty::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* ===== MODE CETAK BERSIH (F4 215x330mm / A4) ===== */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Bebaskan shell aplikasi dari ketinggian layar agar dokumen
+     dapat mengalir ke beberapa halaman cetak */
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .shell-root,
+  .shell-body,
+  .doc-panel,
+  .k-app {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    flex: none !important;
+  }
+  .doc-canvas {
+    padding-bottom: 0 !important;
+  }
+
+  /* Overlay Konsta (Panel, Sheet, backdrop) tidak ikut tercetak */
+  .k-panel,
+  .k-sheet,
+  .k-popup,
+  .k-dialog,
+  .k-toast,
+  .k-notification,
+  .bg-black\/50 {
+    display: none !important;
+  }
+  .scroll-mandiri {
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    -webkit-overflow-scrolling: auto !important;
+  }
+
+  .print-area {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+  }
+  /* Sampul F4 menyesuaikan area cetak (di dalam margin @page) agar
+     utuh satu halaman tanpa terpotong */
+  .halaman-sampul {
+    height: auto !important;
+    min-height: 288mm !important;
+    break-inside: avoid !important;
+  }
+  .print-break-after {
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-controls {
+    display: none !important;
+  }
+
+  /* Reset skala kanvas pratinjau agar tercetak 1:1 */
+  .kertas-scala-outer {
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  .kertas-scala-inner {
+    transform: none !important;
+    width: auto !important;
+  }
+
+  /* Saat "Cetak Semua Bagian", page.tsx menyuntikkan CSS dinamis
+     (.doc-wrap[data-active]) — konten tidak aktif tetap ikut tercetak. */
+}
