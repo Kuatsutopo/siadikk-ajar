@@ -38,3 +38,7 @@ yarn-error.log*
 # Lokal saja (bukan bagian produk)
 /cache/
 AGENTS.md
+
+# Sandbox lokal (bukan bagian produk)
+/skills
+/upload

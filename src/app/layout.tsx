@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Newsreader } from "next/font/google";
+import { AnimatedFavicon } from "@/components/AnimatedFavicon";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -59,7 +60,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id" className={`${jakarta.variable} ${newsreader.variable}`}>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <AnimatedFavicon logoSrc="/favicon-siadikk.png" />
+        {children}
+      </body>
     </html>
   );
 }
